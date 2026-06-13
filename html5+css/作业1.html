@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九宫格 - 图片版</title>
+
+<style>
+  :root {
+    --bg: #f4f1eb;
+    --surface: #ffffff;
+    --border: #d4cfc7;
+    --accent: #c0392b;
+    --text: #2c2c2c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: 'Noto Sans SC', sans-serif;
+    padding: 2rem;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2rem;
+    letter-spacing: 0.06em;
+  }
+
+  h1::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--accent);
+    margin: 0.8rem auto 0;
+    border-radius: 2px;
+  }
+
+  .wrapper {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* 第一次弹性布局：纵向排列三行 */
+  .grid {
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  }
+
+  /* 第二次弹性布局：每行横向排列三个格子 */
+  .row {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .row + .row {
+    border-top: 2px solid var(--border);
+  }
+
+  .cell {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 1.4rem 0.8rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+    border-left: 2px solid var(--border);
+  }
+
+  .cell:hover {
+    background: #faf8f5;
+    transform: scale(1.02);
+  }
+
+  .cell:active {
+    transform: scale(0.98);
+  }
+
+  /* 伪类选择器：隐藏最左边一列的边框 */
+  .cell:first-child {
+    border-left: none;
+  }
+
+  /* 图片样式 */
+  .cell-img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  .cell:hover .cell-img {
+    transform: scale(1.1);
+  }
+
+  .cell-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.04em;
+  }
+
+  /* 交错底色 */
+  .row:nth-child(odd) .cell:nth-child(even),
+  .row:nth-child(even) .cell:nth-child(odd) {
+    background: rgba(0, 0, 0, 0.012);
+  }
+
+
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <h1>生活服务</h1>
+
+  <div class="grid">
+
+    <div class="row">
+      <!-- 第1张图：美食 -->
+      <div class="cell">
+        <img class="cell-img" src="1.png" alt="美食">
+        <span class="cell-label">美食</span>
+      </div>
+      <!-- 第2张图：装修 -->
+      <div class="cell">
+        <img class="cell-img" src="2.png" alt="装修">
+        <span class="cell-label">装修</span>
+      </div>
+      <!-- 第3张图：洗浴 -->
+      <div class="cell">
+        <img class="cell-img" src="3.png" alt="洗浴">
+        <span class="cell-label">洗浴</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- 第4张图：汽车 -->
+      <div class="cell">
+        <img class="cell-img" src="4.png" alt="汽车">
+        <span class="cell-label">汽车</span>
+      </div>
+      <!-- 第5张图：唱歌 -->
+      <div class="cell">
+        <img class="cell-img" src="5.png" alt="唱歌">
+        <span class="cell-label">唱歌</span>
+      </div>
+      <!-- 第6张图：住宿 -->
+      <div class="cell">
+        <img class="cell-img" src="6.png" alt="住宿">
+        <span class="cell-label">住宿</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- 第7张图：学习 -->
+      <div class="cell">
+        <img class="cell-img" src="7.png" alt="学习">
+        <span class="cell-label">学习</span>
+      </div>
+      <!-- 第8张图：工作 -->
+      <div class="cell">
+        <img class="cell-img" src="8.png" alt="工作">
+        <span class="cell-label">工作</span>
+      </div>
+      <!-- 第9张图：结婚 -->
+      <div class="cell">
+        <img class="cell-img" src="9.png" alt="结婚">
+        <span class="cell-label">结婚</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

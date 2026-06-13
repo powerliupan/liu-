@@ -1,0 +1,59 @@
+<!-- html的声明方式 -->
+<!DOCTYPE html>
+<html lang="en">
+    <!-- head标签主要用于向浏览器提供页面信息 -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- CSS的基本概念 CSS全称为层叠样式表，诞生于1996年,主要的作用为布局和装饰页面,当前的主流版本为CSS3
+     CSS5和HTML5相同，为标记语言-->
+     <!-- CSS的使用方式有三种，第一种，通过style属性直接写在HTML的标签中，这种方式只适合初学者， 
+      第二种在head标签区域写一对style标签，将所有的CSS代码都写在标签中，在这种格式中，CSS的标准语法包括三个部分
+      选择器 属性，和属性的值-->
+      <style>
+        span {
+            font-weight: bolder;
+            color: #f00;
+        }
+        ol {
+            list-style: none;
+        }
+        a {
+            color: #0000ff;
+            text-decoration: none;
+        }
+      </style>
+</head>
+<!-- 前端展示用户观看内容 -->
+<body>
+    <!-- html5包含了起始标签，结束标签，还有标签内容，这些合在一起称为一个网页元素(element) -->
+     <!-- 元素可以分为两个大类 会单独占用一行的叫做块级元素(block) ，可以在一行中排列多个的叫做行内元素inline-->
+    <!-- h标签为页面标题，分为h1~h6六个不同的等级，权重依次降低 -->
+    <h2>今天是星期一</h2> <h4>天气晴朗</h4>
+    <hr>
+    <!-- a元素为链接元素，链接分为内链和外链，通过a元素的href属性，指向要访问的资源地址 -->
+    <a href="https://www.baidu.com">百度首页</a> <a href="https://www.qq.com">腾讯首页</a> <a href="https://www.163.com">网易首页</a>
+    <br>
+    <!-- 在同一个目录中，可以直接使用图片的相对地址 在电脑中存储的完整地址叫做绝对地址-->
+     <!-- alt属性用于在图片未加载时，提示图片的类型 title属性，图片标题，鼠标
+      在图片上方悬停时可见，-->
+    <img src="豆包 (4).png" alt="AI生成图片" title="动漫头像" width="500" height="500">
+    <!-- ul无序列表，即没有固定序列的列表，常用于页面的横向或纵向导航栏，在列表中，所有的列表项目叫做列表项li
+     li为ul的子元素，ul是li的父元素 
+     ol为有序列表，自带序列样式，适合做排名类的列表-->
+     <!-- 将此列表的无默认列表样式写到head区域中的CSS代码去，再将文本颜色变为蓝色 -->
+    <ol>
+        <li><a href="">网页</a></li>
+        <li><a href="">新闻</a></li>
+        <li><a href="">贴吧</a></li>
+        <li><a href="">知道</a></li>
+        <li><a href="">音乐</a></li>
+        <li><a href="">图片</a></li>
+        <li><a href="">视频</a></li>
+        <li><a href="">地图</a></li>
+        <li><a href="">文库</a></li>
+    </ol>
+    <p>今天是<span>2026年3月16日</span>星期一</p>
+</body>
+</html>

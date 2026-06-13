@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <!-- head标签中的内容，主要为浏览器提供当前web应用的各种信息 -->
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>25级软件工程1,2班第一节课</title>
+    <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
+    <script src='main.js'></script>    
+    <!--该区域为css的标签页面-->
+    <style>
+        span{
+            font-weight: bolder;
+            color: aqua;
+            
+        }
+        ol{
+            list-style-type: none;
+        }
+        a{
+            color: brown;
+            text-decoration: none;
+        }
+    
+
+     /* 元素选择器，直接写出对应的元素名即可
+        font属性 包含子属性 font-size设置字体大小 font-family设置字体类型
+        font-style，设置字体样式，（正体字或者斜体字）font-weight设置字体的粗细 
+        color设置字体颜色 */
+        p {
+            font-size: 20px;
+            font-weight: bolder;
+            color: #f00;
+        }
+         .p1 {
+            color: #fc0;
+            font-size: 15px;
+            font-weight: normal;
+         }
+         /* id选择器，引用符号为# */
+         #text {
+            color: blueviolet;
+            font-size: 24px;
+            font-style:italic;
+            font-family: Arial, Helvetica, sans-serif;
+         }
+         a {
+            font:bold 16px 10px '微软雅黑';
+         }
+         /* 群组选择器，为一种并列关系，给多个元素指定同一个样式 */
+         ul,li,a {
+            font-size: 20px;
+         }
+         /* 子元素选择器 指定某个元素子元素的样式，用空格表示包含的关系*/
+         ul li a {
+            color: blueviolet;
+            text-decoration: none;
+         }
+         ol li a {
+            color: chocolate;
+            text-decoration: none;
+         }
+         /* 交集选择器，为特定标签单独指定样式，由多个选择器组成，选择器之间不能空格 */
+         a.list1 {
+            color: #fc0;
+         }
+         a.list2 {
+            color: darkcyan;
+         } 
+   /* 3.30       */
+a:link{
+        color: #333;
+        text-decoration: none;
+       }
+       a:hover{
+        color: #f90;
+        text-decoration: underline;
+       }
+       a:visited{
+        color: #999;
+       }
+       a:active {
+        font-size: larger;
+        color: blueviolet;
+       }
+       /* nth-of-type定义当前元素类型的第n个元素的样式 */
+       p:nth-of-type(2){
+        color: #f00;
+        font-size: 30px;
+       }
+       /* odd定义奇数个的元素，even定义偶数个的元素 */
+       p:nth-of-type(odd){
+        color: #fc0;
+       }
+       p:nth-of-type(even){
+        color: #00ff00;
+       }
+       /* first-of-type定义第一个元素类型的样式 last-of-type定义最后一个 */
+       p:first-of-type {
+           color: #00f;
+           font-size: 25px;
+
+       }
+       p:last-of-type {
+        color: cornflowerblue;
+        font-size: 20px;
+       }
+       /* 定义第一个子元素样式 */
+       li:first-child{
+        color: #f00;
+
+       }
+       /* 定义最后一个子元素样式 */
+       li:last-child{
+        color: green;
+       }
+       /* 定义第n个子元素的样式 */
+       li:nth-child(3){
+        color: blue;
+       }
+       /* 定义倒数第n个子元素的样式 */
+       li:nth-last-child(4){
+        color: yellow;
+       }
+       /* 子元素关系选择器，用于指定某一元素子元素的样式 */
+       div>span{
+        color: #0f0;
+        font-size: 25px;
+       }
+       p>span {
+        color: blueviolet;
+        font-size: 30px;
+       }
+       p>a {
+        color: coral;
+        font-weight: bolder;
+       }
+    /* 4.13 */
+       .warp{
+        width: 600px;
+        height: 400px;
+        border: 3px #00ff00 solid;
+        margin:  0 auto;
+
+       }
+       .box{
+        width: 100px;
+        height: 100px;
+        border: 1px #f00 solid ;
+        border-bottom: 2px #00f solid;
+
+       }
+
+    /* 4.13 */
+       .warp2{
+        width: 600px;
+        height: 400px;
+        border: 3px #00bfff solid;
+        margin:  20px 40px;    /*<--前一个数字是上下边距，后一个是左右边距--> */
+
+       }
+       .warp3{
+        width: 600px;
+        height: 400px;
+        border: 3px #0400ff solid;
+        margin:  20px 40px 50px 60px;    /*<--数字为顺时针变化，顺序为上右下左--> */
+
+       }
+         
+    </style>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+</head>
+<body>
+    <!-- body相当于页面的身体部分，用于标记页面各种各样的内容，展示给用户观看 -->
+     <!-- 网页元素分为两种不同的元素，一种会单独的占用一行，叫做块级元素（block），另一种可以在一行内显示很多个，叫做行内元素（inline） -->
+     <!-- 页面内容标题元素，标题包含了六个不同的等级，权重依次降低 -->
+      <h2>今天是星期一</h2><h4>天气晴朗</h4>
+      <!-- 链接元素，用于跳转其他页面，基础分为两种链接，内部链接和外部链接，通过设置a元素的href属性，指向要跳转的位置  a元素为行内元素-->
+      <a href="https://www.baidu.com">百度首页</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.qq.com">腾讯首页</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="https://www.163.com">网易首页</a>
+      <!-- 换行符 -->
+      <br>
+      <a>1</a> <a>2</a> <a>3</a>
+      <!-- 图像元素，可以在页面中插入图像 src表示引用图像的资源地址，alt为图像的说明标签， 图像元素为行内元素-->
+      <img src="html5+css\123.png" title="bizhi" alt="壁纸" width="500" height="300">
+      <!-- 块级元素，段落元素 --> 
+       <p>
+        今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好
+       </p>
+       <!-- 水平分割线，块级元素 -->
+       <hr>
+       <p>今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好今天天气很好v</p>
+       <!--课程2-->>
+       <ul>
+            <li><a href="">网页</a>
+            <li><a href="">新闻</a>
+            <li><a href="">贴吧</a>
+            <li><a href="">知道</a>
+        </ul>
+        <!--去掉小圆点-->
+        <ul style="list-style: none;align-self: first baseline\;">
+            <li><a href="">网页</a>
+            <li><a href="">新闻</a>
+            <li><a href="">贴吧</a>
+            <li><a href="">知道</a>
+            
+       </ul>
+       <ol>
+            <li><a href="">网页</a>
+            <li><a href="">新闻</a>
+            <li><a href="">贴吧</a>
+            <li><a href="">知道</a>
+
+
+
+       </ol>
+        <!--罗马数字型-->
+       <ul style="list-style-type: upper-roman;">
+        <li><a href="">网页</a>
+            <li><a href="">新闻</a>
+            <li><a href="">贴吧</a>
+            <li><a href="">知道</a>
+
+       </ul>
+       <p>今天是<span style="font-weight: bolder;color: aqua ;">2026年3月16日</span></p>
+
+
+
+
+
+
+   <!-- *表示全选选择器，选择当前页面有的所有元素 -->
+     <!-- 使用类选择器class,作用于页面公共部分样式，实现更加精细化的样式设置，类选择器的命名是自定义的方式，
+      但是必须以字母开头，支持英文字母与阿拉伯数字，不支持中文。类名可以重复使用 -->
+      <!-- id选择器的基础功能和类选择器保持一致，但是id选择器的命名具有唯一性 -->
+    
+  <p>今天是2026年3月23日</p>
+  <p class="p1">天气晴朗</p>
+  <p class="p1">我在弘义楼西504</p>
+  <span id="text">今天有web前端开发课程</span>
+  <a href="">点击跳转</a>
+  <ul>
+    <li><a href="" class="list1">列表1</a></li>
+    <li><a href="">列表2</a></li>
+    <li><a href="">列表3</a></li>
+  </ul>
+  <ol>              
+    <li><a href="" class="list2">列表4</a></li>
+    <li><a href="">列表5</a></li>
+    <li><a href="">列表6</a></li>
+  </ol>
+ <p2>今天是<span style="font-weight: bolder;font-size: 30px;color: rgb(255, 0, 157) ;">2026年3月30日</span></p>
+<!-- 伪类选择器有两个作用，第一个专门实现a超链接的一些样式，第二个功能用于筛选
+   当伪类选择器作用于超链接时，主要通过四个不同的超链接状态来设置超链接的外观
+   （1访问前的样式（:link），2鼠标悬停的样式(:hover),3访问后的样式(:visited)，4 被鼠标点击时的样式(:active)），注意：在设置时
+   必须按照固定的顺序，否则样式可能会发生错误
+   伪类选择器第二个作用为筛选-->
+   <a href="https://www.baidu.com">百度首页</a>
+   <p>今天星期一</p>
+   <p>明天星期二</p>
+   <p>后天星期三</p>
+   <p>大后天星期四</p>
+   <p>4月3号是星期五</p>
+   <ul>
+    <li>列表1</li>
+    <li>列表2</li>
+    <li>列表3</li>
+    <li>列表4</li>
+    <li>列表5</li>
+   </ul>
+   <!-- 子元素关系选择器 -->
+    <div>
+    <span>这是一段文本</span>
+    <a href="">新浪首页</a>
+    </div>
+    <p>
+        <span>这是第二段文本</span>
+        <a>百度首页</a>
+    </p>
+</body>
+</html>
+
+
+<p2>今天是<span style="font-weight: bolder;font-size: 30px;color: rgb(255, 0, 157) ;">2026年4月13日</span></p>
+
+    <div class="warp"> 
+        <div class="box"></div>
+    </div>
+    <div class="warp2"></div>  
+    </div>
+    <div class="warp3"></div>  
+    </div>
+
+
+
+
+
+
+
+    </body>
+</html>
+
+
